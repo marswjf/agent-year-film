@@ -260,6 +260,10 @@ engine/               渲染框架与示例数据
 - macOS 和 Linux 的会话路径尚未实测，路径不符时可用 `--path` 指定。
 - AI 编码工具更新后可能改变会话格式。如遇解析失败，请提交 Issue 并附上脱敏样例。
 
+## 社区
+
+本项目认可并链接 [LINUX DO](https://linux.do) 社区，欢迎在社区中交流使用经验和改进建议。
+
 ## 许可
 
 代码和文档采用 [MIT](LICENSE) 许可证。随附的 Cascadia Mono 字体采用 [SIL OFL 1.1](engine/assets/fonts/OFL.txt) 许可证。样片的画面内容和配乐仅供展示，不适用 MIT 许可证。
