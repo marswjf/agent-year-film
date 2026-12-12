@@ -1,0 +1,16 @@
+{
+  "name": "year-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "年度回忆短片：浏览器逐帧绘制，本机 Chrome 无头导出，ffmpeg 编码",
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "serve": "node tools/serve.mjs",
+    "stills": "node tools/render_year.mjs --stills",
+    "render": "node tools/render_all.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

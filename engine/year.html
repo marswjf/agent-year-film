@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>年度回忆短片</title>
+<link rel="icon" href="data:,">
+<style>
+/* 等宽字体随工程带着；中文字体先找工程里的文件（assets/fonts/han-regular.ttf、han-bold.ttf，或鸿蒙黑体的原文件名），没有就用本机装的 */
+@font-face { font-family: "Mono Demo"; src: url("assets/fonts/CascadiaMono.ttf"), local("Cascadia Mono"), local("Consolas"), local("Menlo"); font-weight: 200 700; }
+@font-face { font-family: "Han Demo"; src: url("assets/fonts/han-regular.ttf"), url("assets/fonts/HarmonyOS_Sans_SC_Regular.ttf"), local("HarmonyOS Sans SC"), local("Microsoft YaHei"), local("PingFang SC"), local("Noto Sans CJK SC"), local("Source Han Sans SC"); font-weight: 400; }
+@font-face { font-family: "Han Demo"; src: url("assets/fonts/han-bold.ttf"), url("assets/fonts/HarmonyOS_Sans_SC_Bold.ttf"), local("HarmonyOS Sans SC Bold"), local("Microsoft YaHei Bold"), local("PingFang SC Semibold"), local("Noto Sans CJK SC Bold"), local("Source Han Sans SC Bold"); font-weight: 700; }
+html, body { margin: 0; height: 100%; background: #04060d; overflow: hidden; }
+canvas#c { display: block; margin: auto; width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh; }
+#bar { position: fixed; left: 12px; bottom: 8px; font: 13px Consolas, monospace; color: #a9abae; background: #0c0c0ccc; padding: 2px 8px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="bar" hidden></div>
+<script type="module" src="src/year/main.js"></script>
+</body>
+</html>

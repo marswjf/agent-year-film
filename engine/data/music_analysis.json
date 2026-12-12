@@ -1,0 +1,9 @@
+{
+ "_说明": "示例用的拍点：每分钟 120 拍，第一拍在 0 秒。定了音乐后由 tools/analyze_music.py 重新生成。t(第 b 小节第 k 拍) = phase + (downbeat_mod4 + 4*b + k - 1) * beat_sec",
+ "source": "",
+ "duration": 104,
+ "bpm": 120,
+ "beat_sec": 0.5,
+ "phase": 0,
+ "downbeat_mod4": 0
+}

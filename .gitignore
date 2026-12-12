@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+node_modules/
+.build/
+.env
+year-work/
+desktop.ini
+.SynologyWorkingDirectory/
