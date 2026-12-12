@@ -1,62 +1,93 @@
 # agent-year-film
 
-**把你和 AI Agent 一起干活的这一年，做成一支三分钟的年度回顾短片。**
+从本机的 AI Agent 会话记录生成年度回顾短片的 Agent Skill。
 
-![横版预览](docs/images/hero.webp)
+![横版样片节选](docs/images/hero.webp)
 
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Skill](https://img.shields.io/badge/type-Agent%20Skill-d97757)
-![Layout](https://img.shields.io/badge/%E7%89%88%E5%BC%8F-16%3A9%20%2B%209%3A16-5FE3B5)
+[完整样片](https://github.com/marswjf/agent-year-film/releases/latest) ｜ [快速开始](#快速开始) ｜ [工作流程](#工作流程) ｜ [定制](#定制) ｜ [隐私与数据](#隐私与数据)
 
-[看完整样片](https://github.com/marswjf/agent-year-film/releases/latest) · [五分钟看到示例](#五分钟看到示例) · [它是怎么做出来的](#从对话到成片) · [你的数据去了哪里](#你的数据去了哪里) · [改成你自己的](#改成你自己的)
+## 简介
 
----
+音乐、外卖和支付类应用会在年底提供年度回顾，AI 编码工具目前没有类似功能，但它们的会话记录大多保存在本机。本项目读取这些记录，整理出使用者一年内完成的工作，并生成一支带配乐的回顾短片。
 
-## 为什么做这个
+主要功能：
 
-每到年底，听歌软件、外卖软件、支付软件都会给你一份年度回顾。
+- 读取 Claude Code、Codex、Cursor、Kiro、Antigravity 和 Trae 的本机会话，去除工具调用、命令输出和思考过程。
+- 通过外部 API 或子代理生成会话摘要，按日期汇总成时间线。
+- 由 Agent 以提问的方式与使用者确定主题、项目、字幕和不公开的内容。
+- 分析配乐的节拍，将镜头和动效对齐到拍点。
+- 导出横版 1920×1080 和竖版 1080×1920 视频，帧率 30。
 
-可这一年我花时间最多的地方是终端。我和 Claude Code、Codex 这些 Agent 聊了一千八百多个会话，做了一百六十多个项目，没有哪个软件替我总结过。
+## 成片效果
 
-这些对话其实都还在你的硬盘上。所以我做了这个 Skill：它读取本机的 Agent 会话，整理出这一年做过的事，再像采访一样和你聊，最后渲染成一支有配乐、有剧情的短片。
-
-**爱用 AI 的这帮人，也该有一份自己的年度回顾。** 不用翻一年的聊天记录，也不用学剪辑软件，和你的 Agent 聊几个晚上就行。
-
-## 成片长什么样
-
-你在终端里敲下一句话，镜头钻进窗口，里面是一片星空。**你的每个主要项目都是一颗彗星**：谁最近投入多，谁就冲在最前面；每做成一个功能，就有一粒光追上来并入它。时间先倒回年初，再一路飞到年底。
-
-片尾，满天的彗星聚成「2026」，一粒粒落回终端，变成 `ls` 列出来的项目名。然后你敲下那条一年里敲过无数次的 `/compact`，把这一年交接给明年，屏幕像老电视一样收成一个点。
+短片以终端界面开场和结尾，中间部分为星空场景。每颗带名称的彗星代表一个主要项目，前后位置表示该项目近期的投入程度；项目新增功能时，会有一个光点并入对应的彗星。
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/images/h-terminal.webp" alt="终端开场"><br><b>终端开场</b>：终端按真实的 Claude Code 逐格重画，不是录屏。镜头钻进去，就是星空</td>
-    <td width="50%" valign="top"><img src="docs/images/h-fleet.webp" alt="时间倒流"><br><b>时间倒流</b>：先放出全年，然后日期往回滚、Tokens 往回掉，回到第一天</td>
+    <th width="50%">终端开场</th>
+    <th width="50%">时间倒回</th>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/images/h-race.webp" alt="你追我赶"><br><b>你追我赶</b>：谁最近投入多，谁就冲到前面</td>
-    <td width="50%" valign="top"><img src="docs/images/h-burst.webp" alt="汇聚爆发"><br><b>汇聚爆发</b>：大事来了：前面攒下的功能化成光点，汇进最亮的那一颗</td>
+    <td><img src="docs/images/h-terminal.webp" alt="终端开场"></td>
+    <td><img src="docs/images/h-fleet.webp" alt="时间倒回"></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/images/h-gather.webp" alt="聚成年份"><br><b>聚成年份</b>：满天的彗星聚成「2026」，再一粒粒落回终端</td>
-    <td width="50%" valign="top"><img src="docs/images/h-finale.webp" alt="交接关机"><br><b>交接关机</b>：敲下回车，给明年留一句话，然后关机</td>
+    <th>项目入场与超越</th>
+    <th>功能汇聚</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/h-race.webp" alt="项目入场与超越"></td>
+    <td><img src="docs/images/h-burst.webp" alt="功能汇聚"></td>
+  </tr>
+  <tr>
+    <th>年份聚合</th>
+    <th>片尾收场</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/h-gather.webp" alt="年份聚合"></td>
+    <td><img src="docs/images/h-finale.webp" alt="片尾收场"></td>
   </tr>
 </table>
 
-横版发视频网站，竖版发朋友圈和短视频。两个版式共用一套文字、时间表和音乐，各有各的构图：
+竖版与横版共用文字、时间表和配乐，镜头与版面单独设置。
 
-<p align="center">
-  <img src="docs/images/v-cover.jpg" width="24%" alt="竖版封面">
-  <img src="docs/images/v-terminal.jpg" width="24%" alt="竖版终端">
-  <img src="docs/images/v-race.webp" width="24%" alt="竖版正片">
-  <img src="docs/images/v-finale.webp" width="24%" alt="竖版片尾">
-</p>
+<table>
+  <tr>
+    <th width="25%">封面</th>
+    <th width="25%">终端</th>
+    <th width="25%">正片</th>
+    <th width="25%">片尾</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/v-cover.jpg" alt="竖版封面"></td>
+    <td><img src="docs/images/v-terminal.jpg" alt="竖版终端"></td>
+    <td><img src="docs/images/v-race.webp" alt="竖版正片"></td>
+    <td><img src="docs/images/v-finale.webp" alt="竖版片尾"></td>
+  </tr>
+</table>
 
-完整样片（横版、竖版，带声音）在 [Releases](https://github.com/marswjf/agent-year-film/releases/latest)。这是我自己的一年。
+以上画面均截自同一支样片。带声音的完整样片见 [Releases](https://github.com/marswjf/agent-year-film/releases/latest)，包含横版和竖版。
 
-## 五分钟看到示例
+## 环境要求
 
-**1. 装进你的 Agent**
+| 依赖 | 版本 | 用途 |
+|---|---|---|
+| Node.js | 18 或以上 | 预览与导出 |
+| Chrome 或 Edge | 当前版本 | 绘制画面 |
+| ffmpeg | 当前版本 | 视频编码与音频处理 |
+| Python | 3.10 或以上 | 会话采集、节拍分析、音频合成 |
+
+会话采集只使用 Python 标准库。节拍分析和音频合成需要另外安装依赖：
+
+```bash
+pip install numpy scipy pillow matplotlib
+```
+
+## 快速开始
+
+### 安装
+
+将仓库克隆到 Agent 的技能目录。
 
 ```bash
 # Claude Code
@@ -66,149 +97,158 @@ git clone https://github.com/marswjf/agent-year-film ~/.claude/skills/agent-year
 git clone https://github.com/marswjf/agent-year-film ~/.agents/skills/agent-year-film
 ```
 
-其他支持 `SKILL.md` 的工具，克隆到它自己的技能目录即可。
+### 预览示例
 
-**2. 先看一眼示例**（虚构的一年，不读你的任何数据）
+仓库包含一套虚构的示例数据，可用于检查运行环境。预览示例不会读取本机会话。以下命令使用 Claude Code 的安装路径，Codex 使用者需替换为对应路径。
 
 ```bash
-node ~/.claude/skills/agent-year-film/scripts/scaffold.mjs my-year   # Codex 换成 ~/.agents/skills/…
+node ~/.claude/skills/agent-year-film/scripts/scaffold.mjs my-year
 cd my-year
-node tools/setup.mjs     # 装依赖，检查 ffmpeg、浏览器、Python
-node tools/serve.mjs     # 打开 http://127.0.0.1:5180/year.html，空格播放；竖版加 ?layout=portrait
+node tools/setup.mjs    # 安装依赖并检查环境
+node tools/serve.mjs    # 启动预览服务
 ```
 
-**3. 对你的 Agent 说**
+在浏览器中打开 `http://127.0.0.1:5180/year.html`，按空格键播放。竖版的地址为 `http://127.0.0.1:5180/year.html?layout=portrait`。
 
-> 用 agent-year-film 回顾一下我的 2026 年
+### 制作短片
 
-接下来它会带着你往下走。自己的片子要花几个晚上，大部分时间是在和 Agent 讨论「这一年到底该讲哪几件事」，这也是最有意思的部分。
+在 Agent 中输入：
 
-**需要准备**：Node 18+、ffmpeg、Chrome 或 Edge、Python 3.10+。采集和清洗只用 Python 标准库；分析音乐和合成声音另需 `pip install numpy scipy pillow matplotlib`。导出时每段约占 1 到 2 GB 内存，内存小就少分几段。
+```text
+使用 agent-year-film 制作我的 2026 年度回顾
+```
 
-## 你的数据去了哪里
+Agent 会按照下一节的流程依次执行，并在每个阶段结束时请使用者确认结果。
 
-- 会话文件**只读**，清洗后的内容只写进你指定的工作目录。盘点和清洗**不联网**。
-- 摘要和标签提取会把清洗后的对话发给**你自己填的接口**。发送前 Agent 要先说明发给哪个域名、一共多少字，你同意了才发。
-- 选子代理模式时，对话由你当前使用的 Agent 处理，走的是它的服务。
-- 发送前会自动遮盖密钥、口令样式的字符串。它不能保证覆盖所有敏感内容，涉密的项目请先排除。
-- 公司项目不想露出？开工前会先和你定一份「不出现清单」，成片后再逐项核对彗星名、技术栈和片尾滚过的项目名。
-
-## 从对话到成片
+## 工作流程
 
 ```mermaid
 flowchart LR
-  A["本机会话<br/>Claude Code · Codex · Kiro …"] --> B["清洗<br/>去掉工具调用和思考过程"]
-  B --> C["摘要<br/>外接 API 或子代理"]
-  C --> D["采访<br/>Agent 问，你来讲"]
-  D --> E["分镜<br/>一镜一句字幕"]
-  E --> F["配乐<br/>Suno 或 Gemini API"]
-  F --> G["卡点<br/>每一镜对齐小节"]
-  G --> H["渲染<br/>横版 + 竖版"]
+  A[采集会话] --> B[生成摘要] --> C[采访与分镜] --> D[配乐与卡点] --> E[渲染导出]
 ```
 
-### 1. 读会话，只留人话
+### 1. 采集会话
 
-会话文件里绝大部分是工具调用、命令输出和思考过程。脚本把它们全部去掉，只保留**你说的话**和 **Agent 每轮最后的回复**。以我最近五天为例：50 个会话，清洗后只剩十七万多字。
+脚本以只读方式解析会话文件，保留使用者的输入和 Agent 每轮的最后一段回复。各工具的支持情况如下。
 
-| 工具 | 能读到什么 | Token 统计 |
-|---|---|:---:|
-| Claude Code | 完整对话。旧会话会被客户端定期清理，清理后只剩你的输入 | 有 |
-| Codex | 完整对话 | 有 |
-| Cursor | 完整对话 | 有 |
-| Kiro | 每次执行的输入和最后回复 | 无 |
-| Antigravity（桌面版、命令行版） | 完整对话；缺日志的旧会话只剩标题和摘要 | 无 |
-| Trae | 聊天库加密，只有时间，没有正文 | 无 |
-| WorkBuddy、OpenCode 和其他 | 让你的 Agent 照着现有的适配器写一个，步骤在 [`references/sources.md`](references/sources.md) | |
-
-换过电脑，或者公司和家里各有一台？把另一台的会话目录拷过来，用 `--path` 指过去，可以合并成一年。
-
-> Claude Code 会定期清理旧会话。哪怕暂时不做片子，也建议先把采集这一步跑了，把这一年存下来。
-
-### 2. 摘要，两种模式
-
-| 模式 | 适合谁 | 怎么跑 |
+| 工具 | 可读取的内容 | Token 用量 |
 |---|---|---|
-| **外接 API**（推荐） | 手里有 OpenAI 兼容接口的人，免费额度、自建网关都行 | 填 `YEAR_FILM_BASE_URL`、`YEAR_FILM_API_KEY`、`YEAR_FILM_MODEL`，脚本批量跑，限速和断点续跑都处理好了 |
-| **子代理** | 订阅额度充足，不想配接口的人 | 脚本生成任务书，由你的 Agent 派子代理逐份处理。很耗额度 |
+| Claude Code | 完整对话；已被客户端清理的会话仅保留使用者输入 | 支持 |
+| Codex | 完整对话 | 支持 |
+| Cursor | 完整对话 | 支持 |
+| Kiro | 每次执行的输入和最后一段回复 | 不支持 |
+| Antigravity | 完整对话；部分旧会话仅有标题和摘要。支持桌面版和命令行版 | 不支持 |
+| Trae | 仅有会话时间，正文已加密 | 不支持 |
 
-全量之前，Agent 会先估算要发多少字、多少次请求，再抽 20 个会话试跑，质量满意了才继续。摘要是粗活，用便宜的快速模型就够，不必上旗舰。
+WorkBuddy、OpenCode 等工具暂无内置支持，可由 Agent 参照现有适配器编写清洗脚本，方法见 [sources.md](references/sources.md)。会话分布在多台电脑时，可用 `--path` 指定多个目录合并处理。
 
-### 3. 采访，由你来讲
+Claude Code 会定期清理旧会话，建议尽早执行本步骤以保留记录。
 
-有了时间线，Agent 会像采访一样问你：这片子给谁看？哪几条是主线？最得意的是哪几件事？有没有哪一天突然出了大事？哪些名字不能出现？
+### 2. 生成摘要
 
-**每一句字幕都由你定**，Agent 只起草、提醒、核对日期。
+脚本将每个会话归纳为结构化摘要，并按日期汇总成时间线。支持两种方式：
 
-### 4. 分镜和参数
+| 方式 | 说明 | 适用情况 |
+|---|---|---|
+| 外部 API（推荐） | 调用 OpenAI 兼容接口批量处理，支持限速和断点续跑 | 已有可用的 API |
+| 子代理 | 由当前 Agent 派发子代理处理，消耗较多订阅额度 | 没有可用的 API，且订阅额度充足 |
 
-项目不多也没关系，四五条主线就能撑起一支片子。
+使用外部 API 时需设置以下环境变量：
 
-聊完之后，你的一年会被抽象成三份文件。代码里不写任何人的内容，换掉这三份文件，就是另一个人的片子。
-
-| 文件 | 管什么 |
-|---|---|
-| `text.json` | 画面上的每一个字：字幕、项目名、功能标签、终端里的对话 |
-| `script.json` | 什么时候出现、谁追上谁、镜头在哪。时刻一律写成「第几小节第几拍」 |
-| `year.json` | 每天的用量和每个项目的活跃度，由采集结果自动生成 |
-
-### 5. 配乐和卡点
-
-- **Suno 等网页工具**：Agent 按你的分镜写提示词，你去生成、挑选。
-- **Google Lyria**：用你自己的 AI Studio（Gemini API）密钥，一次抽几首候选来比，脚本在 [`scripts/music`](scripts/music)。按首计费，价格以 Google 为准。
-
-选定之后，脚本分析出每一拍的位置，画面跟着拍子走：项目入场、冲击波、片尾大字都落在拍点上。换一首曲子，重新分析拍点，所有镜头会对齐新的节拍；高潮的位置不一样时，再让 Agent 挪一挪小节。键盘声和各种音效也是按时刻表合成的。
-
-### 6. 渲染
-
-浏览器用 Canvas 2D 逐帧绘制，无头 Chrome 分段并行导出，ffmpeg 编码。三分钟的片子，一个版式在 16 核笔记本上约 6 分钟。
-
-调画面时不用每次都导出整片：先出几十张定格图拼成一张联系表，你用大白话说哪里不对，攒成一批再导出。
-
-## 改成你自己的
-
-这个仓库给的是一个能跑的成品框架和一套做法，细节留给你和你的 Agent 去调。我自己那支片子来回改了几十轮。
-
-**主力不是 Claude Code？** 终端界面可以换。仓库自带抓取脚本，可以启动真实的命令行工具，把每一格的字符和颜色采下来，让 Agent 照着重画成 Codex、Antigravity 命令行版或其他终端工具。桌面软件没法这样抓，截一张图给 Agent 照着画。做法在 [`references/terminal-ui.md`](references/terminal-ui.md)。
-
-**想换画面？** 画面从后到前叠了七层：
-
-| 层 | 内容 |
-|---|---|
-| 星空 | 星云、远星、星系，随速度拉长的星尘 |
-| 舰队 | 上百颗无名的小彗星，是你这一年其余的项目 |
-| 彗星 | 主线项目，带光粒拖尾，按投入排位 |
-| 动效 | 冲击波、汇入、散开、爆发 |
-| 标签 | 项目名和功能，自动避让，越落后越小越淡 |
-| 信息 | 日期、最近事件、累计 Tokens、技术栈、字幕 |
-| 终端 | 开场和片尾的窗口，逐格重绘的 Claude Code 界面 |
-
-动手前先看 [`references/visual-language.md`](references/visual-language.md)。里面写了每个元素的含义、二十条画面规则，以及一张「试过、不要再用」的清单，都是被否掉的版本换来的。
-
-**想查字段？** 所有参数都在 [`references/spec.md`](references/spec.md)。
-
-<details>
-<summary>目录结构</summary>
-
-```
-SKILL.md              Agent 的入口：流程、约束、该读哪份文件
-workflows/            四个阶段：采集与摘要 → 时间线与聚合 → 参数与画面 → 配乐与导出
-references/           会话来源、标签与文案、参数字段、画面规则、终端界面、配乐
-scripts/sessions/     采集、清洗、摘要、标签提取（Python，只用标准库）
-scripts/music/        用 Gemini API 批量生成候选配乐
-scripts/tui/          抓取真实终端界面
-engine/               短片框架和一套虚构的示例
+```bash
+YEAR_FILM_BASE_URL=https://example.com/v1
+YEAR_FILM_API_KEY=your-api-key
+YEAR_FILM_MODEL=model-name
 ```
 
-</details>
+全量处理前，可先估算请求数量和字数，并抽取少量会话检查摘要质量。
 
-## 目前的限制
+### 3. 采访与分镜
 
-- 在 Windows 11 上完整做过一支片子。macOS 和 Linux 的会话路径按惯例推出，还没有实测；路径不对时可以用 `--path` 指定。
-- 各家工具会改会话格式，读不出来时欢迎提 Issue，最好附上脱敏后的几行样例。
-- 用命令行批量生成配乐需要 PowerShell 7；用 Suno 或自己准备曲子不受影响。
+Agent 根据时间线向使用者提问，确定受众、主要项目、重点事件和不公开的内容，然后编写分镜。字幕由使用者最终确认。
+
+分镜确定后，内容写入三个参数文件。画面代码不包含具体内容，替换参数文件即可生成另一支短片。
+
+| 文件 | 内容 |
+|---|---|
+| `text.json` | 画面中的全部文字，包括字幕、项目名称、功能名称和终端内容 |
+| `script.json` | 时间表，包括镜头起止、彗星顺序、机位和动效 |
+| `year.json` | 每日 Token 用量和项目活跃度，由脚本生成 |
+
+### 4. 配乐与卡点
+
+配乐可通过以下方式获取：
+
+- 使用 Suno 等工具生成，提示词由 Agent 根据分镜编写。
+- 使用 Google AI Studio 的 API 密钥调用 Lyria 批量生成候选曲目，按首计费。
+- 使用已有的音频文件。
+
+脚本分析配乐的节拍，并将时间表换算为实际时间。更换配乐后需重新分析；新配乐的段落结构不同时，还需调整镜头所在的小节。键盘声和转场音效由脚本合成。
+
+### 5. 渲染导出
+
+画面由浏览器使用 Canvas 2D 逐帧绘制，通过无头 Chrome 分段并行导出，再由 ffmpeg 编码并合成音频。
+
+```bash
+node tools/render_all.mjs --parts 3                       # 横版
+node tools/render_all.mjs --parts 3 --layout portrait     # 竖版
+```
+
+`--parts` 为并行段数，每段占用约 1 至 2 GB 内存。在 16 核笔记本电脑上，导出一支三分钟的单版式短片需要 6 至 9 分钟。调整画面时可以只导出指定时刻的静态图，无需导出完整视频。
+
+## 定制
+
+### 画面
+
+画面由七个图层组成，从后到前依次为：
+
+| 图层 | 内容 |
+|---|---|
+| 星空 | 星云、远景恒星、星系和星尘 |
+| 背景彗星 | 未命名的小彗星，代表其余项目 |
+| 项目彗星 | 主要项目及其拖尾 |
+| 动效 | 冲击波、光点汇聚和爆发 |
+| 项目标签 | 项目名称和功能名称，自动避让其他文字 |
+| 信息与字幕 | 日期、近期事件、Token 用量、技术栈和字幕 |
+| 终端窗口 | 片头与片尾的终端界面 |
+
+参数说明见 [spec.md](references/spec.md)，画面设计规则见 [visual-language.md](references/visual-language.md)。
+
+### 终端界面
+
+默认终端界面依据 Claude Code 的实际界面绘制。使用其他工具时，可将其替换为 Codex、Antigravity 或 WorkBuddy 等界面：
+
+- 命令行工具：使用 `scripts/tui/` 中的脚本抓取界面的字符和颜色，再由 Agent 据此修改绘制代码。
+- 桌面应用：提供界面截图，由 Agent 据此修改绘制代码。
+
+具体方法见 [terminal-ui.md](references/terminal-ui.md)。
+
+### 目录结构
+
+```text
+SKILL.md              技能入口
+workflows/            各阶段的操作步骤
+references/           数据来源、参数、画面和配乐说明
+scripts/sessions/     会话采集、清洗与摘要
+scripts/music/        配乐生成
+scripts/tui/          终端界面抓取
+engine/               渲染框架与示例数据
+```
+
+## 隐私与数据
+
+- 会话文件以只读方式打开，采集结果仅写入使用者指定的目录。采集过程不联网。
+- 生成摘要和提取功能名称时，清洗后的对话会发送至使用者配置的 API。发送前，Agent 会说明目标地址和数据量，并征得使用者同意。
+- 使用子代理时，对话由当前 Agent 的服务商处理。
+- 发送前会自动遮盖常见格式的密钥和密码，但无法识别所有敏感信息。涉密项目应在发送前排除。
+- 使用者可指定不公开的名称，Agent 会在导出后对照检查。
+
+## 已知限制
+
+- 完整流程仅在 Windows 11 上验证。macOS 和 Linux 的会话路径尚未实测，路径不符时可用 `--path` 指定。
+- 各工具更新后可能改变会话格式。如遇解析失败，请提交 Issue 并附上脱敏样例。
+- 使用脚本生成配乐需要 PowerShell 7 和 Google `gemini-api` 命令行工具。
 
 ## 许可
 
-代码和文档用 [MIT](LICENSE) 许可。随仓库分发的 Cascadia Mono 字体用 [SIL OFL 1.1](engine/assets/fonts/OFL.txt) 许可。样片的画面内容和配乐仅供展示。
-
-Claude Code、Codex 等名称归各自的所有者，本项目与它们没有从属关系。
+代码和文档采用 [MIT](LICENSE) 许可证。随附的 Cascadia Mono 字体采用 [SIL OFL 1.1](engine/assets/fonts/OFL.txt) 许可证。样片的画面内容和配乐仅供展示，不适用 MIT 许可证。
