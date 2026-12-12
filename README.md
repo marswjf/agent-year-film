@@ -28,19 +28,28 @@
 
 片尾，满天的彗星聚成「2026」，一粒粒落回终端，变成 `ls` 列出来的项目名。然后你敲下那条一年里敲过无数次的 `/compact`，把这一年交接给明年，屏幕像老电视一样收成一个点。
 
-| | |
-|---|---|
-| ![封面](docs/images/h-cover.jpg) 封面 | ![终端开场](docs/images/h-terminal.jpg) 终端按真实的 Claude Code 逐格重画，不是截图 |
-| ![全年舰队](docs/images/h-fleet.jpg) 先放出全年，然后日期往回滚、Tokens 往回掉，回到第一天 | ![新项目入场](docs/images/h-race.jpg) 谁最近投入多，谁就在前面 |
-| ![汇聚爆发](docs/images/h-burst.jpg) 大事来了：前面攒下的功能化成光点，汇进最亮的那一颗 | ![片尾](docs/images/h-finale.jpg) 关机前，给明年留一句话 |
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/h-terminal.webp" alt="终端开场"><br><b>终端开场</b>：终端按真实的 Claude Code 逐格重画，不是录屏。镜头钻进去，就是星空</td>
+    <td width="50%" valign="top"><img src="docs/images/h-fleet.webp" alt="时间倒流"><br><b>时间倒流</b>：先放出全年，然后日期往回滚、Tokens 往回掉，回到第一天</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/h-race.webp" alt="你追我赶"><br><b>你追我赶</b>：谁最近投入多，谁就冲到前面</td>
+    <td width="50%" valign="top"><img src="docs/images/h-burst.webp" alt="汇聚爆发"><br><b>汇聚爆发</b>：大事来了：前面攒下的功能化成光点，汇进最亮的那一颗</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/h-gather.webp" alt="聚成年份"><br><b>聚成年份</b>：满天的彗星聚成「2026」，再一粒粒落回终端</td>
+    <td width="50%" valign="top"><img src="docs/images/h-finale.webp" alt="交接关机"><br><b>交接关机</b>：敲下回车，给明年留一句话，然后关机</td>
+  </tr>
+</table>
 
 横版发视频网站，竖版发朋友圈和短视频。两个版式共用一套文字、时间表和音乐，各有各的构图：
 
 <p align="center">
   <img src="docs/images/v-cover.jpg" width="24%" alt="竖版封面">
   <img src="docs/images/v-terminal.jpg" width="24%" alt="竖版终端">
-  <img src="docs/images/v-race.jpg" width="24%" alt="竖版正片">
-  <img src="docs/images/v-finale.jpg" width="24%" alt="竖版片尾">
+  <img src="docs/images/v-race.webp" width="24%" alt="竖版正片">
+  <img src="docs/images/v-finale.webp" width="24%" alt="竖版片尾">
 </p>
 
 完整样片（横版、竖版，带声音）在 [Releases](https://github.com/marswjf/agent-year-film/releases/latest)。这是我自己的一年。
